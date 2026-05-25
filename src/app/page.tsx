@@ -61,12 +61,16 @@ export default async function HomePage() {
                   <td className="px-4 py-3">
                     {r.twitter ? (
                       <a
-                        href={`https://x.com/${r.twitter}`}
+                        href={
+                          r.twitter.startsWith("http")
+                            ? r.twitter
+                            : `https://x.com/${r.twitter}`
+                        }
                         className="hover:text-[var(--accent)]"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        @{r.twitter}
+                        {r.name || `@${r.twitter.split("/").pop()}`}
                       </a>
                     ) : (
                       <span className="text-[var(--muted)]">
